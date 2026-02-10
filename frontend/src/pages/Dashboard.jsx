@@ -204,7 +204,7 @@ export default function Dashboard() {
               </div>
             </div>
           </CardHeader>
-          <CardContent className="p-4 h-64">
+          <CardContent className="p-4" style={{ height: '256px' }}>
             <QuantumChart />
           </CardContent>
         </Card>
