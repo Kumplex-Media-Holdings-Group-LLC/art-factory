@@ -30,8 +30,17 @@ const CustomTooltip = ({ active, payload, label }) => {
 
 export default function QuantumChart() {
   const [data, setData] = useState([]);
+  const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
+    // Small delay to ensure container is rendered
+    const timer = setTimeout(() => setIsReady(true), 100);
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!isReady) return;
+    
     const fetchHistory = async () => {
       try {
         const response = await axios.get(`${API}/quantum/history?points=30`);
