@@ -244,7 +244,7 @@ export default function Dashboard() {
               WebGPU Rendering
             </CardTitle>
           </CardHeader>
-          <CardContent className="p-4 h-72">
+          <CardContent className="p-4" style={{ height: '288px' }}>
             <WebGPUStats />
           </CardContent>
         </Card>
