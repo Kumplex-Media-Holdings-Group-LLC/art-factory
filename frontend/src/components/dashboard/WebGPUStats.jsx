@@ -55,7 +55,11 @@ export default function WebGPUStats() {
     fetchStats();
     const interval = setInterval(fetchStats, 2000);
     return () => clearInterval(interval);
-  }, []);
+  }, [isReady]);
+
+  if (!isReady) {
+    return <div className="h-full flex items-center justify-center text-gray-500">Loading...</div>;
+  }
 
   return (
     <div data-testid="webgpu-stats" className="h-full flex flex-col gap-4">
