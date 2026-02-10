@@ -15,8 +15,16 @@ const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 export default function WebGPUStats() {
   const [stats, setStats] = useState(null);
   const [frameData, setFrameData] = useState([]);
+  const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
+    const timer = setTimeout(() => setIsReady(true), 100);
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!isReady) return;
+    
     const fetchStats = async () => {
       try {
         const response = await axios.get(`${API}/webgpu/stats`);
