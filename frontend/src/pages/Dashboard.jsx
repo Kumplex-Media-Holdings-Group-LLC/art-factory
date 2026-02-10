@@ -232,7 +232,7 @@ export default function Dashboard() {
               <span className="text-xs font-mono text-gray-500">K-Core: 3</span>
             </div>
           </CardHeader>
-          <CardContent className="p-0 h-72">
+          <CardContent className="p-0" style={{ height: '288px' }}>
             <NetworkMiniMap />
           </CardContent>
         </Card>
