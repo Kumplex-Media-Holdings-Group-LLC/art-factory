@@ -86,8 +86,8 @@ export default function WebGPUStats() {
       </div>
 
       {/* FPS Chart */}
-      <div className="flex-1">
-        <ResponsiveContainer width="100%" height="100%">
+      <div className="flex-1 min-h-[100px]">
+        <ResponsiveContainer width="100%" height="100%" minWidth={200} minHeight={100}>
           <BarChart data={frameData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#1F1F22" vertical={false} />
             <XAxis 
