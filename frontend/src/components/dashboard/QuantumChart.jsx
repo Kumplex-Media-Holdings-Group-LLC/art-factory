@@ -66,7 +66,11 @@ export default function QuantumChart() {
     fetchHistory();
     const interval = setInterval(fetchHistory, 10000);
     return () => clearInterval(interval);
-  }, []);
+  }, [isReady]);
+
+  if (!isReady) {
+    return <div className="w-full h-full flex items-center justify-center text-gray-500">Loading...</div>;
+  }
 
   return (
     <ResponsiveContainer width="100%" height="100%">
