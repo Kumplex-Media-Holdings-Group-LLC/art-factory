@@ -1,0 +1,149 @@
+{
+  "identity": {
+    "name": "Quantum Engine UI",
+    "archetype": "Electric & Neon",
+    "vibe": "High-Performance, Cyberpunk, Technical, Void-Like",
+    "principles": [
+      "Density is Information: Use screen real estate efficiently.",
+      "Glow indicates Life: Active elements glow; inactive ones recede.",
+      "Glass is the Medium: Use varying opacities of dark glass to layer information.",
+      "Motion is Physics: Animations should feel snappy and mechanical, not floaty."
+    ]
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Rajdhani, sans-serif",
+      "body": "Inter, sans-serif",
+      "code": "JetBrains Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-4xl font-bold tracking-tight uppercase",
+      "h2": "text-2xl font-semibold tracking-tight uppercase",
+      "h3": "text-xl font-medium tracking-wide text-cyan-400",
+      "body": "text-sm leading-relaxed text-gray-300",
+      "label": "text-xs font-bold tracking-widest text-gray-500 uppercase",
+      "code": "text-xs font-mono text-green-400"
+    }
+  },
+  "colors": {
+    "palette": {
+      "background": "#050505",
+      "surface": "#0A0A0B",
+      "surface_highlight": "#121214",
+      "border": "#1F1F22",
+      "primary": "#00F0FF",
+      "secondary": "#BC13FE",
+      "accent": "#39FF14",
+      "destructive": "#FF003C",
+      "text_primary": "#EDEDED",
+      "text_secondary": "#A1A1AA",
+      "text_muted": "#52525B"
+    },
+    "gradients": {
+      "quantum": "linear-grad(135deg, #00F0FF 0%, #BC13FE 100%)",
+      "void": "radial-gradient(circle at center, #1a1a1a 0%, #050505 100%)",
+      "glass": "linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%)"
+    },
+    "semantic": {
+      "online": "#39FF14",
+      "offline": "#52525B",
+      "processing": "#BC13FE",
+      "warning": "#FFD600",
+      "error": "#FF003C"
+    }
+  },
+  "layout": {
+    "grid_system": "Bento Grid (High Density)",
+    "spacing": {
+      "container_padding": "p-6",
+      "item_gap": "gap-4",
+      "internal_padding": "p-4"
+    },
+    "containers": {
+      "dashboard": "grid grid-cols-12 gap-4 h-screen overflow-hidden p-4 bg-[#050505]",
+      "card": "bg-[#0A0A0B]/80 backdrop-blur-md border border-[#1F1F22] rounded-none relative overflow-hidden group hover:border-[#00F0FF]/50 transition-colors duration-300",
+      "sidebar": "w-64 bg-[#0A0A0B] border-r border-[#1F1F22] flex flex-col h-full"
+    }
+  },
+  "components": {
+    "Button": {
+      "default": "bg-[#1F1F22] hover:bg-[#00F0FF] hover:text-black text-white border border-[#333] hover:border-[#00F0FF] rounded-sm px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-200 clip-path-chamfer",
+      "primary": "bg-[#00F0FF] text-black hover:bg-[#00F0FF]/80 font-bold uppercase tracking-wider shadow-[0_0_15px_rgba(0,240,255,0.4)]",
+      "ghost": "bg-transparent hover:bg-white/5 text-gray-400 hover:text-white"
+    },
+    "Card": {
+      "style": "bg-black/40 backdrop-blur-xl border border-white/10 hover:border-cyan-500/30 transition-all duration-300",
+      "header": "border-b border-white/5 p-3 flex justify-between items-center bg-white/2"
+    },
+    "Input": {
+      "style": "bg-black/50 border border-white/10 focus:border-cyan-500/50 text-white placeholder:text-gray-600 rounded-none h-9 text-sm font-mono"
+    },
+    "Badge": {
+      "style": "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 text-[10px] px-2 py-0.5 uppercase tracking-widest"
+    }
+  },
+  "visual_enhancers": {
+    "glows": {
+      "active": "box-shadow: 0 0 20px rgba(0, 240, 255, 0.15)",
+      "text_neon": "text-shadow: 0 0 10px rgba(0, 240, 255, 0.5)"
+    },
+    "borders": {
+      "tech": "border-l-2 border-l-cyan-500"
+    },
+    "textures": {
+      "grid": "bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20",
+      "scanline": "repeating-linear-gradient(0deg, transparent, transparent 2px, #00F0FF 3px, transparent 4px)"
+    }
+  },
+  "assets": {
+    "images": {
+      "dashboard_bg": "https://images.unsplash.com/photo-1645839078449-124db8a049fd?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "avatar_placeholder": "https://images.unsplash.com/photo-1630412612770-dc85fccc79d5?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "cyber_city": "https://images.unsplash.com/photo-1661894782790-d1143da4f2f5?crop=entropy&cs=srgb&fm=jpg&q=85"
+    },
+    "icons": "lucide-react"
+  },
+  "3d_strategy": {
+    "engine": "React Three Fiber",
+    "libraries": [
+      "@react-three/fiber",
+      "@react-three/drei",
+      "react-force-graph-3d"
+    ],
+    "components": {
+      "SceneEditor": "Canvas with OrbitControls, GridHelper, and TransformControls",
+      "AvatarViewer": "Canvas with Stage, useAnimations, and GLTFLoader",
+      "NetworkGraph": "ForceGraph3D with glowing nodes and link particles"
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. SETUP: Install 'lucide-react', 'recharts', 'framer-motion', 'clsx', 'tailwind-merge', '@react-three/fiber', '@react-three/drei', 'react-force-graph-3d'.",
+    "2. THEME: Update 'index.css' to use the 'Quantum Void' palette defined in 'colors'. Override the default Shadcn zinc colors.",
+    "3. LAYOUT: Create a 'DashboardLayout' component that includes the Sidebar and Topbar. Use the 'Bento Grid' for the main dashboard content.",
+    "4. COMPONENTS: Customize Shadcn components (Card, Button, Input) to match the 'Cyber-Tactical' style. Remove rounded corners (use rounded-sm or rounded-none). Add borders.",
+    "5. 3D: Implement the 'SceneEditor' and 'AvatarViewer' using R3F. Use the 'avatar_placeholder' image as a texture or background if a model isn't loaded.",
+    "6. NETWORK: Build the 'NetworkTopology' component using 'react-force-graph-3d'. Make nodes glow.",
+    "7. MOCK DATA: Create realistic mock data for the 'Quantum Networking' metrics (qubits, entanglement rate, latency).",
+    "8. TESTING: Add 'data-testid' to all interactive elements."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+    "You MUST NOT apply universal transition. Eg: 'transition: all'. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms.",
+    "You MUST NOT center align the app container, ie do not add '.App { text-align: center; }' in the css file. This disrupts the human natural reading flow of text.",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style.",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯📚🎭🎬🎪🎉🎊🎁🎀🎂🍰🎈🎨🎰💰💵💳🏦💎🪙💸🤑📊📈📉💹🔢🏆🥇 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories (especially sponsor logos) = main agent will use placeholder text which is FORBIDDEN.",
+    "Prioritize using pre-existing components from src/components/ui when applicable.",
+    "Create new components that match the style and conventions of existing components when needed.",
+    "Examine existing components to understand the project's component patterns before creating new ones.",
+    "Components MUST use named exports (export const ComponentName = ...).",
+    "Pages MUST use default exports (export default function PageName() {...}).",
+    "Use 'sonner' for toasts. Sonner component are located in '/app/src/components/ui/sonner.tsx'."
+  ]
+}
