@@ -55,7 +55,7 @@ export default function QuantumChart() {
     };
 
     fetchHistory();
-    const interval = setInterval(fetchHistory, 5000);
+    const interval = setInterval(fetchHistory, 10000);
     return () => clearInterval(interval);
   }, []);
 
